@@ -1,0 +1,43 @@
+.sloppy-page {
+  --sloppy-ink: #192f29;
+  --sloppy-muted: #425b52;
+  --sloppy-green: #20654e;
+  --sloppy-mint: #e5f6de;
+  --sloppy-sun: #fff4cd;
+  --sloppy-peach: #ffe9db;
+  --sloppy-sky: #e3f6f2;
+  margin-block: clamp(1rem, 4vw, 3.25rem) clamp(3rem, 7vw, 6rem);
+  color: var(--sloppy-ink);
+}
+.sloppy-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4.75rem);
+  padding: clamp(1.5rem, 5vw, 5rem);
+  background: radial-gradient(ellipse at 99% 0%, var(--sloppy-sun), transparent 58%), var(--sloppy-mint);
+  border-radius: clamp(1.5rem, 3vw, 3rem);
+}
+.sloppy-brand { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.65rem; font-size: 1.1rem; font-weight: 750; }
+.sloppy-brand img { border-radius: 24%; flex: 0 0 auto; }
+.sloppy-hero h1 { font-size: clamp(3.15rem, 6.4vw, 6.6rem); letter-spacing: -.08em; line-height: .95; margin: 0; }
+.sloppy-hero h1 em { color: var(--sloppy-green); font-style: normal; }
+.sloppy-intro > p:not(.sloppy-brand) { max-width: 34ch; margin: 1.5rem 0; color: var(--sloppy-muted); font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.55; }
+.sloppy-page .sloppy-action { background: #234d3f; color: #fff; border-color: #234d3f; }
+.sloppy-page .sloppy-action:hover { background: #153a2e; }
+.sloppy-screen { margin: 0; padding: clamp(3px,.6vw,8px); border-radius: clamp(.65rem, 1.4vw, 1.3rem); background: #253833; box-shadow: 0 10px 30px #21352b3d; }
+.sloppy-screen img { display: block; width: 100%; height: auto; border-radius: clamp(.45rem, 1vw, .85rem); }
+.sloppy-hero-screen { transform: rotate(-1.5deg); }
+.sloppy-inside { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 2.6vw, 2rem); margin-top: clamp(1rem, 3vw, 2rem); scroll-margin-top: 6rem; }
+.sloppy-card { border-radius: clamp(1.25rem, 2.5vw, 2.5rem); padding: clamp(1rem, 3.2vw, 2.65rem); }
+.sloppy-card-tides { background: var(--sloppy-sky); }
+.sloppy-card-library { background: var(--sloppy-peach); }
+.sloppy-card h2 { font-size: clamp(1.85rem, 3.2vw, 3.3rem); letter-spacing: -.055em; line-height: 1; margin: 0; }
+.sloppy-card p { color: var(--sloppy-muted); margin: .7rem 0 1.4rem; line-height: 1.5; }
+.sloppy-links { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; margin: 2rem 0 0; color: var(--text); }
+.sloppy-links a { font-weight: 650; text-underline-offset: .24em; }
+@media (max-width: 760px) {
+  .sloppy-hero, .sloppy-inside { grid-template-columns: 1fr; }
+  .sloppy-hero-screen { transform: none; }
+  .sloppy-hero h1 { max-width: 9ch; }
+}
