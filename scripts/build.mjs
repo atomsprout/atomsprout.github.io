@@ -75,6 +75,14 @@ write('/d-weave/', page({
   body: fs.readFileSync('content/d-weave.html', 'utf8').replaceAll('{{support_email}}', esc(site.support_email)),
 }), false);
 // App Store metadata needs working links before a product joins the released catalog.
+write('/sloppypages/', page({
+  title: 'SloppyPages',
+  description: 'Open a blank notebook, start writing, and mark up PDFs with SloppyPages.',
+  route: '/sloppypages/',
+  noindex: true,
+  styles: ['/assets/products/sloppypages.css'],
+  body: fs.readFileSync('content/sloppypages.html', 'utf8'),
+}), false);
 for (const [slug, title, eyebrow] of [
   ['privacy', 'Privacy policy', 'PRODUCT PRIVACY'],
   ['support', 'Support', 'PRODUCT SUPPORT'],
@@ -86,7 +94,7 @@ for (const [slug, title, eyebrow] of [
     title: `${title} — SloppyPages`,
     route,
     noindex: true,
-    body: `<article class="document wrap"><p class="eyebrow">${eyebrow}</p><h1>SloppyPages<br>${title}</h1><div class="prose">${content}</div></article>`,
+    body: `<article class="document wrap"><a class="back" href="/sloppypages/">← SloppyPages</a><p class="eyebrow">${eyebrow}</p><h1>SloppyPages<br>${title}</h1><div class="prose">${content}</div></article>`,
   }), false);
 }
 write('/privacy/remoboard/',redirect('/remoboard/privacy/'),false);
