@@ -11,6 +11,4 @@
 .product-grapecompare .app-hero-visual figcaption { color: #635270; }
 .product-grapecompare .app-feature-grid article { border-left: 2px solid var(--product-accent); padding-left: 25px; }
 .product-grapecompare .app-gallery-grid { align-items: center; }
-html[data-theme='dark'] .product-grapecompare { --product-accent: #ccb0ee; }
-@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .product-grapecompare { --product-accent: #ccb0ee; } }
 @media (max-width: 720px) { .product-grapecompare .app-heading { display: block; } .product-grapecompare .app-hero-visual { padding: 12px; } }

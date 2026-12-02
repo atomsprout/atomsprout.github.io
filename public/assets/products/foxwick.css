@@ -9,6 +9,4 @@
 .product-foxwick .app-feature-grid h3, .product-foxwick .app-section-heading h2 { font-family: Georgia, serif; font-weight: 400; }
 .product-foxwick .app-gallery-grid { padding: 30px; background: #152232; border-radius: 14px; }
 .product-foxwick .app-gallery-grid figcaption { color: #e0d1be; }
-html[data-theme='dark'] .product-foxwick { --product-accent: #edba80; }
-@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .product-foxwick { --product-accent: #edba80; } }
 @media (max-width: 720px) { .product-foxwick .app-hero { padding: 25px 20px 35px; grid-template-columns: 1fr; } .product-foxwick .app-heading h1 { font-size: 68px; } }

@@ -7,6 +7,4 @@
 .product-sixup .app-feature-grid article { display: grid; grid-template-columns: 65px 1fr 1.5fr; gap: 20px; padding: 28px; border-bottom: 1px solid var(--line); }
 .product-sixup .feature-index { margin: 0; font-size: 24px; }
 .product-sixup .app-gallery-grid .app-shot { background: var(--surface); border-radius: 20px; padding: 24px; }
-html[data-theme='dark'] .product-sixup { --product-accent: #bfa3ef; }
-@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .product-sixup { --product-accent: #bfa3ef; } }
 @media (max-width: 720px) { .product-sixup .app-feature-grid article { grid-template-columns: 40px 1fr; padding: 22px; } .product-sixup .app-feature-grid p { grid-column: 2; } }

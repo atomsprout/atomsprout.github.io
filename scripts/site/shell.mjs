@@ -5,10 +5,9 @@ export function createPageRenderer(assetVersion) {
   const logo = `<span class="brand-image"><img src="/assets/brand-nav.png?v=${assetVersion}" width="48" height="48" alt=""></span>`;
 
   return function page({
-    title = 'Small ideas. Remarkable possibilities.',
+    title = 'Small ideas. Built to grow.',
     description = 'AtomSprout builds thoughtful apps, useful tools, and playful worlds. Explore our apps for iPhone, iPad, and Mac.',
     route = '/', body, product, noindex = false, styles = [], bodyClass = '',
-    lang = 'en', alternateLanguages = {},
   }) {
     const structured = product ? {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication',
@@ -21,16 +20,16 @@ export function createPageRenderer(assetVersion) {
       sameAs: ['https://github.com/atomsprout'],
     };
     return `<!doctype html>
-<html lang="${esc(lang)}">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(title)} — AtomSprout</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#f8f7f3">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="color-scheme" content="light">
   ${noindex ? '<meta name="robots" content="noindex">' : ''}
-  <link rel="canonical" href="${origin}${route}">${Object.entries(alternateLanguages).map(([language, path]) => `\n  <link rel="alternate" hreflang="${esc(language)}" href="${esc(origin + path)}">`).join('')}
+  <link rel="canonical" href="${origin}${route}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)} — AtomSprout">
   <meta property="og:description" content="${esc(description)}">
@@ -42,23 +41,21 @@ export function createPageRenderer(assetVersion) {
   <link rel="shortcut icon" href="/favicon.ico?v=${assetVersion}">
   <link rel="apple-touch-icon" href="/assets/brand-light.png">
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{const t=localStorage.getItem('as-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="/assets/site.css?v=${assetVersion}">
   ${styles.map(href => `<link rel="stylesheet" href="${href}?v=${assetVersion}">`).join('\n  ')}
   <script type="application/ld+json">${JSON.stringify(structured).replace(/</g, '\\u003c')}</script>
   <script defer src="/assets/site.js?v=${assetVersion}"></script>
-  ${route === '/' ? `<script type="module" src="/assets/hero-math.js?v=${assetVersion}"></script>` : ''}
+  ${route === '/' ? `<script type="module" src="/assets/seed.js?v=${assetVersion}"></script>` : ''}
 </head>
 <body class="${esc(bodyClass)}">
-  <a class="skip" href="#main">${lang === 'zh-CN' ? '跳到正文' : 'Skip to content'}</a>
-  <header class="site-header wrap"${lang === 'en' ? '' : ' lang="en"'}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
     <a class="brand" href="/" aria-label="AtomSprout home">${logo}<span>AtomSprout<span class="brand-dot">.</span></span></a>
     ${mainNav(route, product)}
-    <button class="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
   </header>
   <main id="main">${body}</main>
-  <footer class="footer wrap"${lang === 'en' ? '' : ' lang="en"'}>
-    <div class="footer-top"><a class="brand" href="/">${logo}<span>AtomSprout.</span></a><p>Small ideas. Remarkable possibilities.</p></div>
+  <footer class="footer wrap">
+    <div class="footer-top"><a class="brand" href="/">${logo}<span>AtomSprout.</span></a><p>Apps, tools, and games.</p></div>
     <div class="footer-bottom">
       <p>© ${new Date().getUTCFullYear()} AtomSprout</p>
       <nav aria-label="Footer navigation">

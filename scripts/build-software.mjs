@@ -34,9 +34,19 @@ for (const [slug, product] of Object.entries(JSON.parse(fs.readFileSync('data/le
 }
 for (const slug of fs.readdirSync('software-sites')) {
   const source = path.join('software-sites',slug);
-  fs.cpSync(source, path.join(out,slug), {recursive:true});
+  // Previously published locale URLs still resolve to the English product page.
+  const oldLocales = slug === 'hexlora'
+    ? fs.readdirSync(source, {withFileTypes: true})
+      .filter(entry => entry.isDirectory() && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(entry.name))
+      .map(entry => entry.name)
+    : [];
+  const isOldLocale = file => oldLocales.includes(file.split(path.sep)[0]);
+  fs.cpSync(source, path.join(out,slug), {
+    recursive: true,
+    filter: file => !isOldLocale(path.relative(source, file)),
+  });
   for (const file of fs.readdirSync(source,{recursive:true})) {
-    if (!/\.(html|css|js|mjs|json)$/.test(file)) continue;
+    if (isOldLocale(file) || !/\.(html|css|js|mjs|json)$/.test(file)) continue;
     const target = path.join(out,slug,file);
     let text = fs.readFileSync(target,'utf8');
     // Relocate same-site absolute asset and navigation references under the product.
@@ -49,6 +59,7 @@ for (const slug of fs.readdirSync('software-sites')) {
     // Product sites retain their own layouts, assets and navigation.
     fs.writeFileSync(target,text);
   }
+  for (const locale of oldLocales) redirect(`${slug}/${locale}/`, `/${slug}/`);
   if (!fs.existsSync(`dist/${slug}/support/index.html`)) write(`${slug}/support`,page(`${slug}/support`,`${slug} support`,'<p>Email <a href="mailto:${esc(site.support_email)}">${esc(site.support_email)}</a>.</p>'));
 }
 fs.cpSync('liney-site/build', 'dist/liney', {recursive: true});
@@ -74,7 +85,7 @@ for (const slug of fs.readdirSync(out)) {
   for (const sub of ['privacy','support']) {
     const route = `${slug}/${sub}`;
     if (fs.existsSync(`dist/${route}/index.html`)) {
-      const html = `<!doctype html><html><head><meta charset="utf-8"><title>Page moved — AtomSprout</title><meta http-equiv="refresh" content="0;url=/${route}/"><link rel="canonical" href="${origin}/${route}/"></head><body><a href="/${route}/">Continue</a></body></html>`;
+      const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page moved — AtomSprout</title><meta http-equiv="refresh" content="0;url=/${route}/"><link rel="canonical" href="${origin}/${route}/"></head><body><a href="/${route}/">Continue</a></body></html>`;
       fs.writeFileSync(`dist/${slug}/${sub}.html`,html);
     }
   }
