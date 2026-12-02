@@ -74,6 +74,21 @@ write('/d-weave/', page({
   noindex: true,
   body: fs.readFileSync('content/d-weave.html', 'utf8').replaceAll('{{support_email}}', esc(site.support_email)),
 }), false);
+// App Store metadata needs working links before a product joins the released catalog.
+for (const [slug, title, eyebrow] of [
+  ['privacy', 'Privacy policy', 'PRODUCT PRIVACY'],
+  ['support', 'Support', 'PRODUCT SUPPORT'],
+]) {
+  const route = `/sloppypages/${slug}/`;
+  const content = fs.readFileSync(`content/sloppypages-${slug}.html`, 'utf8')
+    .replaceAll('{{support_email}}', esc(site.support_email));
+  write(route, page({
+    title: `${title} — SloppyPages`,
+    route,
+    noindex: true,
+    body: `<article class="document wrap"><p class="eyebrow">${eyebrow}</p><h1>SloppyPages<br>${title}</h1><div class="prose">${content}</div></article>`,
+  }), false);
+}
 write('/privacy/remoboard/',redirect('/remoboard/privacy/'),false);
 write('/projects/',redirect('/#products'),false);
 write('/404.html',page({title:'Page not found',route:'/404.html',noindex:true,body:'<section class="document wrap"><p class="eyebrow">404 / A SMALL DETOUR</p><h1>A new direction?</h1><p class="document-intro">That page isn’t here. Let’s find something useful.</p><a class="button primary" href="/">Back to AtomSprout →</a></section>'}),false);
