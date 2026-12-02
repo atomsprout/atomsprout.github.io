@@ -34,19 +34,9 @@ for (const [slug, product] of Object.entries(JSON.parse(fs.readFileSync('data/le
 }
 for (const slug of fs.readdirSync('software-sites')) {
   const source = path.join('software-sites',slug);
-  // Previously published locale URLs still resolve to the English product page.
-  const oldLocales = slug === 'hexlora'
-    ? fs.readdirSync(source, {withFileTypes: true})
-      .filter(entry => entry.isDirectory() && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(entry.name))
-      .map(entry => entry.name)
-    : [];
-  const isOldLocale = file => oldLocales.includes(file.split(path.sep)[0]);
-  fs.cpSync(source, path.join(out,slug), {
-    recursive: true,
-    filter: file => !isOldLocale(path.relative(source, file)),
-  });
+  fs.cpSync(source, path.join(out,slug), {recursive:true});
   for (const file of fs.readdirSync(source,{recursive:true})) {
-    if (isOldLocale(file) || !/\.(html|css|js|mjs|json)$/.test(file)) continue;
+    if (!/\.(html|css|js|mjs|json)$/.test(file)) continue;
     const target = path.join(out,slug,file);
     let text = fs.readFileSync(target,'utf8');
     // Relocate same-site absolute asset and navigation references under the product.
@@ -59,7 +49,6 @@ for (const slug of fs.readdirSync('software-sites')) {
     // Product sites retain their own layouts, assets and navigation.
     fs.writeFileSync(target,text);
   }
-  for (const locale of oldLocales) redirect(`${slug}/${locale}/`, `/${slug}/`);
   if (!fs.existsSync(`dist/${slug}/support/index.html`)) write(`${slug}/support`,page(`${slug}/support`,`${slug} support`,'<p>Email <a href="mailto:${esc(site.support_email)}">${esc(site.support_email)}</a>.</p>'));
 }
 fs.cpSync('liney-site/build', 'dist/liney', {recursive: true});

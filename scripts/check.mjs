@@ -71,6 +71,26 @@ for (const product of data) {
 }
 if (new Set(data.filter(p=>p.featured).map(p=>p.featured)).size !== data.filter(p=>p.featured).length) failures.push('Duplicate homepage feature order');
 
+// Check that published product translations remain full pages and can be discovered.
+const localizedProducts = {
+  folucent: ['en', 'zh-CN'],
+  hexlora: ['en', 'zh-CN', 'ja', 'ko', 'de', 'fr', 'es', 'it', 'pt-BR', 'ru', 'vi'],
+};
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const [slug, locales] of Object.entries(localizedProducts)) {
+  for (const locale of locales) {
+    const route = locale === 'en' ? `/${slug}/` : `/${slug}/${locale}/`;
+    const file = path.join(root, route, 'index.html');
+    const html = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    if (!html.includes(`<html lang="${locale}">`) || !/<main\b/.test(html)
+      || !canonical?.endsWith(route) || !sitemap.includes(`<loc>${canonical}</loc>`)
+      || locales.some(alternate => !html.includes(`hreflang="${alternate}"`))) {
+      failures.push(`${route}: missing localized page or language navigation metadata`);
+    }
+  }
+}
+
 if(failures.length){console.error(failures.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} HTML pages: internal links, assets, titles, product routing, and presentation metadata passed.`);
 

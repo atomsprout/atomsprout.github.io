@@ -8,6 +8,6 @@
 - Maintain the released product catalog in `data/products.json`. Assign one primary collection (`apps`, `games`, `extensions`, or `homebrew`); App Store games belong to `games`. Free Chrome extensions belong to `extensions`, with price recorded separately. Keep contact details in `data/site.json`. Verify availability and feature claims against actual public releases.
 - Keep privacy policies product-specific, preserving their commitments and effective dates. Do not infer data handling from branding.
 - Do not publish unreleased features, invented metrics, testimonials, legal company names, or trademark-registration claims.
-- Reuse the approved full-bleed dodecahedron brand assets. Keep company pages in the shared light palette with English copy, responsive layouts, and support for reduced motion.
+- Reuse the approved full-bleed dodecahedron brand assets. Keep company pages in the shared light palette with responsive layouts and support for reduced motion. Use English for the company site and product pages by default. Folucent and Hexlora may publish localized product pages.
 - Run `npm run build` and `npm run check` before publishing. Browser-check changed layouts and interactions at desktop and mobile sizes.
 - Deploy through `.github/workflows/pages.yml`; do not commit `dist/`. Only attach a custom domain after its ownership and DNS are established.
