@@ -503,20 +503,6 @@ code {
 .hosting-note a {
   font-size: 13px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #171a20;
-    --surface: #20252d;
-    --ink: #e8edf3;
-    --muted: #a6b1c1;
-    --line: #343c48;
-    --accent: #9bb8ff;
-    --accent-ink: #172644;
-    --soft: #222f47;
-    --shadow: 0 25px 70px #0002;
-  }
-}
 @media (max-width: 760px) {
   .wrap {
     width: calc(100% - 36px);

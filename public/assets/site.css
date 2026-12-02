@@ -6,35 +6,13 @@
 }
 :root {
   color-scheme: light;
-  --bg: #f8f7f3;
-  --surface: #fffefa;
-  --ink: #212923;
-  --muted: #61665e;
-  --line: #dcded4;
-  --accent: #35674c;
-  --soft: #eaf0e4;
-}
-html[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #121412;
-  --surface: #1a1d1a;
-  --ink: #f0f0e9;
-  --muted: #a9aea6;
-  --line: #2f342e;
-  --accent: #b0d5a6;
-  --soft: #212a22;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #121412;
-    --surface: #1a1d1a;
-    --ink: #f0f0e9;
-    --muted: #a9aea6;
-    --line: #2f342e;
-    --accent: #b0d5a6;
-    --soft: #212a22;
-  }
+  --bg: #f7f8f2;
+  --surface: #fffef9;
+  --ink: #1d3028;
+  --muted: #526159;
+  --line: #d8ded4;
+  --accent: #32634e;
+  --soft: #e8f0e6;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 32px; }
@@ -64,8 +42,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header nav { display: flex; gap: 26px; margin-left: auto; font-size: 13px; font-weight: 500; }
 .site-header nav a { display: flex; align-items: center; min-height: 44px; }
 .site-header nav a:hover, .site-header nav a[aria-current], .footer a:hover { color: var(--accent); }
-.theme-toggle { border: 1px solid var(--line); background: transparent; width: 44px; height: 44px; border-radius: 50%; font-size: 23px; display: grid; place-items: center; line-height: 1; flex-shrink: 0; }
-.theme-toggle:hover { background: var(--soft); }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
 h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -1.5px; font-weight: 500; margin: 0; }
 .color-dot { color: #c77b47; }
@@ -186,11 +162,10 @@ h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -1.
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); }
-  .site-header { display: grid; grid-template-columns: 1fr auto; min-height: 112px; padding-block: 12px 4px; gap: 4px 15px; }
+  .site-header { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 12px 4px; gap: 4px 15px; }
   .brand { font-size: 21px; gap: 6px; }
   .brand-image { width: 40px; height: 40px; }
-  .site-header .theme-toggle { grid-column: 2; grid-row: 1; }
-  .site-header nav { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; width: 100%; }
+  .site-header nav { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 10px; margin: 0; font-size: 12px; width: 100%; }
   .section-heading { align-items: start; flex-direction: column; gap: 16px; }
   .eyebrow { font-size: 10px; }
   .collection-page { padding-block: 35px 60px; }
