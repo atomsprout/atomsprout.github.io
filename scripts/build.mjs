@@ -6,6 +6,7 @@ import {supportChannels, installBlock, collectionNav, card, gameFeature} from '.
 import {createPageRenderer} from './site/shell.mjs';
 import {homePage} from './site/home.mjs';
 import {productPage} from './site/product.mjs';
+import {folucentChinesePage, folucentLanguages} from './site/folucent.mjs';
 
 const out = 'dist';
 fs.rmSync(out, { recursive: true, force: true });
@@ -30,7 +31,13 @@ for (const p of products) {
   const isExtension=p.collection==='extensions';
   if (p.page_source === 'generated') {
     const styles = ['/assets/product.css', `/assets/products/${p.slug}.css`];
-    write(`/${p.slug}/`, page({title:p.name, description:p.tagline, route:`/${p.slug}/`, product:p, body:productPage(p), bodyClass:`product-page product-${p.slug}`, styles}));
+    if (p.slug === 'folucent') {
+      const languageLink = `<a class="back" href="${folucentLanguages['zh-CN']}" hreflang="zh-CN" lang="zh-CN">简体中文 ${arrow}</a>`;
+      write(folucentLanguages.en, page({title:p.name, description:p.tagline, route:folucentLanguages.en, product:p, body:productPage(p, languageLink), bodyClass:'product-page product-folucent', styles, alternateLanguages:folucentLanguages}));
+      write(folucentLanguages['zh-CN'], page(folucentChinesePage(p, styles)));
+    } else {
+      write(`/${p.slug}/`, page({title:p.name, description:p.tagline, route:`/${p.slug}/`, product:p, body:productPage(p), bodyClass:`product-page product-${p.slug}`, styles}));
+    }
   }
   if (hasPolicy) {
     let body;
@@ -90,7 +97,6 @@ for (const [slug, title, eyebrow] of [
   }), false);
 }
 write('/privacy/remoboard/',redirect('/remoboard/privacy/'),false);
-write('/folucent/zh-CN/',redirect('/folucent/'),false);
 write('/projects/',redirect('/#products'),false);
 write('/404.html',page({title:'Page not found',route:'/404.html',noindex:true,body:'<section class="document wrap"><p class="eyebrow">404 / A SMALL DETOUR</p><h1>A new direction?</h1><p class="document-intro">That page isn’t here. Let’s find something useful.</p><a class="button primary" href="/">Back to AtomSprout →</a></section>'}),false);
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
