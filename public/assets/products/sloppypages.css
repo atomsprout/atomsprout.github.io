@@ -107,3 +107,7 @@
 @media (prefers-reduced-motion: reduce) {
   .sloppy-tour-frame, .sloppy-feature-write .sloppy-shot-tall, .sloppy-pair .sloppy-shot:last-child { transform: none; }
 }
+
+/* Feedback */
+.sloppy-contact { margin-top: clamp(4rem, 9vw, 8rem); }
+.sloppy-contact .support-channels { margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; }

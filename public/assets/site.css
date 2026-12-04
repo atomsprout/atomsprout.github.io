@@ -118,6 +118,7 @@ h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.15; letter-spacing: -1.
 .prose h3 { font-size: 18px; color: var(--ink); }
 .prose section { margin-block: 30px; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+.prose a.support-channel { text-decoration: none; color: inherit; }
 .prose p { margin: 0 0 20px; }
 .prose ul { padding-left: 22px; }
 .prose li { margin-block: 8px; }

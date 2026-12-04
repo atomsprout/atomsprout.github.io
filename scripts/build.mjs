@@ -80,7 +80,7 @@ write('/sloppypages/', page({
   route: '/sloppypages/',
   noindex: true,
   styles: ['/assets/products/sloppypages.css'],
-  body: fs.readFileSync('content/sloppypages.html', 'utf8'),
+  body: fs.readFileSync('content/sloppypages.html', 'utf8').replaceAll('{{support_channels}}', supportChannels({name: 'SloppyPages'})),
 }), false);
 for (const [slug, title, eyebrow] of [
   ['privacy', 'Privacy policy', 'PRODUCT PRIVACY'],
@@ -88,7 +88,8 @@ for (const [slug, title, eyebrow] of [
 ]) {
   const route = `/sloppypages/${slug}/`;
   const content = fs.readFileSync(`content/sloppypages-${slug}.html`, 'utf8')
-    .replaceAll('{{support_email}}', esc(site.support_email));
+    .replaceAll('{{support_email}}', esc(site.support_email))
+    .replaceAll('{{support_channels}}', supportChannels({name: 'SloppyPages'}));
   write(route, page({
     title: `${title} — SloppyPages`,
     route,
