@@ -25,6 +25,8 @@ function write(route, html, index = true) {
 write('/', page({body:homePage(), styles:['/assets/home.css']}));
 
 for (const p of products) {
+  // Products with page_source "custom" write their own landing, privacy, and support pages below.
+  if (p.page_source === 'custom') continue;
   const privacyFile = `content/${p.slug}-privacy`;
   const hasPolicy = fs.existsSync(privacyFile+'.json') || fs.existsSync(privacyFile+'.html');
   const isBrew=p.collection==='homebrew';
@@ -74,15 +76,14 @@ write('/d-weave/', page({
   styles: ['/assets/products/d-weave.css'],
   body: fs.readFileSync('content/d-weave.html', 'utf8').replaceAll('{{support_email}}', esc(site.support_email)),
 }), false);
-// App Store metadata needs working links before a product joins the released catalog.
+// SloppyPages has a hand-built landing page and its own privacy and support pages.
 write('/sloppypages/', page({
   title: 'SloppyPages',
   description: 'Open a blank notebook, start writing, and mark up PDFs with SloppyPages.',
   route: '/sloppypages/',
-  noindex: true,
   styles: ['/assets/products/sloppypages.css'],
   body: fs.readFileSync('content/sloppypages.html', 'utf8').replaceAll('{{support_channels}}', supportChannels({name: 'SloppyPages'})),
-}), false);
+}));
 for (const [slug, title, eyebrow] of [
   ['privacy', 'Privacy policy', 'PRODUCT PRIVACY'],
   ['support', 'Support', 'PRODUCT SUPPORT'],
@@ -94,9 +95,8 @@ for (const [slug, title, eyebrow] of [
   write(route, page({
     title: `${title} — SloppyPages`,
     route,
-    noindex: true,
-    body: `<article class="document wrap"><a class="back" href="/sloppypages/">← SloppyPages</a><p class="eyebrow">${eyebrow}</p><h1>SloppyPages<br>${title}</h1><div class="prose">${content}</div></article>`,
-  }), false);
+      body: `<article class="document wrap"><a class="back" href="/sloppypages/">← SloppyPages</a><p class="eyebrow">${eyebrow}</p><h1>SloppyPages<br>${title}</h1><div class="prose">${content}</div></article>`,
+  }));
 }
 write('/privacy/remoboard/',redirect('/remoboard/privacy/'),false);
 write('/projects/',redirect('/#products'),false);

@@ -545,6 +545,23 @@
     ]
   },
   {
+    "slug": "sloppypages",
+    "name": "SloppyPages",
+    "category": "Productivity",
+    "collection": "apps",
+    "page_source": "custom",
+    "tagline": "Open. Start writing.",
+    "description": "A handwriting notebook and PDF markup app that opens to a fresh page. Sketch, label, and color in with Apple Pencil or your finger, then keep every stroke editable.",
+    "icon": "/assets/products/sloppypages/icon.webp",
+    "platform": "iPhone · iPad",
+    "minimum_os": "27.0",
+    "version": "1.0",
+    "price": "free",
+    "store_id": 6842848451,
+    "store_url": "https://apps.apple.com/app/id6842848451",
+    "verified_at": "RELEASE_DATE"
+  },
+  {
     "slug": "foxwick",
     "name": "Foxwick",
     "store_name": "Foxwick",
