@@ -68,9 +68,10 @@ for(const c of collections) {
 write('/founder/',page({title:'About the founder',route:'/founder/',description:'Meet Everett, the developer behind AtomSprout.',body:`<article class="document founder-page wrap"><p class="eyebrow">ABOUT THE FOUNDER</p><h1>Everett<span class="color-dot">.</span></h1><p class="founder-handle">@everettjf / Founder of AtomSprout</p><div class="prose"><p class="large-copy">A developer, a curious mind,<br>and a habit of making things.</p><p>I build apps, developer tools, and games. Many begin with something I want to understand or a task I wish were easier.</p><p>AtomSprout is the home for that work: small ideas, thoughtfully built, with room to grow. The name brings together an atom’s building blocks and a sprout’s sense of possibility.</p><p>I also write about development and technology on WeChat under the name Dusty Thoughts. Keep your devices and your curiosity from gathering dust.</p></div><div class="founder-links"><a class="button primary" href="https://github.com/everettjf" ${external}>Find me on GitHub ${arrow}</a><a class="text-link" href="https://asp.run/blog/" ${external}>Read the blog ${arrow}</a><a class="text-link" href="/support/">Get in touch ${arrow}</a></div></article>`}));
 write('/d-weave/', page({
   title: 'D-Weave',
-  description: 'D-Weave voice keyboard support and privacy policy.',
+  description: 'Dictate offline in English on iPhone and iPad, and revise selected text by voice on supported devices.',
   route: '/d-weave/',
   noindex: true,
+  styles: ['/assets/products/d-weave.css'],
   body: fs.readFileSync('content/d-weave.html', 'utf8').replaceAll('{{support_email}}', esc(site.support_email)),
 }), false);
 // App Store metadata needs working links before a product joins the released catalog.
