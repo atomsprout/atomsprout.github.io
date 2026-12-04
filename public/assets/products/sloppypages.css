@@ -1,13 +1,13 @@
 .sloppy-page {
-  --sloppy-ink: #26223a;
-  --sloppy-muted: #5a5574;
-  --sloppy-green: #5b45c4;
-  --sloppy-deep: #2b2350;
-  --sloppy-mint: #f6ecfb;
-  --sloppy-sun: #fff4cd;
-  --sloppy-peach: #ffe9db;
-  --sloppy-sky: #e3f6f2;
-  --sloppy-lilac: #efe8fb;
+  --sloppy-ink: #2f2620;
+  --sloppy-muted: #6a5b50;
+  --sloppy-green: #b83a16;
+  --sloppy-deep: #cc3f17;
+  --sloppy-mint: #fde7a6;
+  --sloppy-sun: #fff1c4;
+  --sloppy-peach: #ffe3d6;
+  --sloppy-sky: #e0f0fa;
+  --sloppy-lilac: #fff6dc;
   --sloppy-radius: clamp(1.25rem, 2.6vw, 2.5rem);
   padding-block: clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
   color: var(--sloppy-ink);
@@ -34,21 +34,21 @@
   border-radius: clamp(1.5rem, 3vw, 3rem);
 }
 .sloppy-brand { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.5rem; font-size: 1.1rem; font-weight: 750; }
-.sloppy-brand img { border-radius: 24%; flex: 0 0 auto; box-shadow: 0 6px 16px #2b235029; }
+.sloppy-brand img { border-radius: 24%; flex: 0 0 auto; box-shadow: 0 6px 16px #5a2e1429; }
 .sloppy-hero h1 { font-size: clamp(3.15rem, 6.6vw, 6.6rem); letter-spacing: -.08em; line-height: .95; margin: 0; }
 .sloppy-hero h1 em { color: var(--sloppy-green); font-style: normal; }
 .sloppy-lede { max-width: 36ch; margin: 1.5rem 0; color: var(--sloppy-muted); font-size: clamp(1.05rem, 1.6vw, 1.28rem); line-height: 1.55; }
 .sloppy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; }
 .sloppy-page .sloppy-action { background: var(--sloppy-deep); color: #fff; border-color: var(--sloppy-deep); }
-.sloppy-page .sloppy-action:hover { background: #1d1738; }
-.sloppy-soon { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border-radius: 100px; border: 1px dashed #5b45c480; color: var(--sloppy-green); font-size: 14px; font-weight: 600; background: #ffffff8c; }
+.sloppy-page .sloppy-action:hover { background: #b23512; }
+.sloppy-soon { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border-radius: 100px; border: 1px dashed #c9431f80; color: var(--sloppy-green); font-size: 14px; font-weight: 600; background: #ffffff8c; }
 .sloppy-platforms { margin: 1.4rem 0 0; font-size: 13px; color: var(--sloppy-muted); }
 
 .sloppy-tour { margin: 0; justify-self: center; width: min(100%, 460px); }
-.sloppy-tour-frame { position: relative; padding: clamp(6px, .8vw, 10px); border-radius: clamp(1.4rem, 2.4vw, 2rem); background: #26223a; box-shadow: 0 30px 60px -20px #2b235066, 0 10px 24px #2b235026; transform: rotate(1.5deg); }
+.sloppy-tour-frame { position: relative; padding: clamp(6px, .8vw, 10px); border-radius: clamp(1.4rem, 2.4vw, 2rem); background: #2f2620; box-shadow: 0 30px 60px -20px #5a2e1466, 0 10px 24px #5a2e1426; transform: rotate(1.5deg); }
 .sloppy-tour video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: clamp(1rem, 1.9vw, 1.5rem); background: #f3eefb; }
-.sloppy-tour-toggle { position: absolute; right: clamp(14px, 2vw, 22px); bottom: clamp(14px, 2vw, 22px); min-height: 36px; padding: 0 14px; border: 0; border-radius: 100px; background: #26223ad9; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
-.sloppy-tour-toggle:hover { background: #26223a; }
+.sloppy-tour-toggle { position: absolute; right: clamp(14px, 2vw, 22px); bottom: clamp(14px, 2vw, 22px); min-height: 36px; padding: 0 14px; border: 0; border-radius: 100px; background: #2f2620d9; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+.sloppy-tour-toggle:hover { background: #2f2620; }
 .sloppy-tour-toggle:focus-visible { outline: 3px solid var(--sloppy-green); outline-offset: 3px; }
 .sloppy-tour figcaption { margin-top: 1rem; text-align: center; font-size: 12px; color: var(--sloppy-muted); }
 
@@ -62,7 +62,7 @@
 .sloppy-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(4rem, 9vw, 8rem); scroll-margin-top: 6rem; }
 .sloppy-feature-pdf { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .sloppy-shot { margin: 0; }
-.sloppy-shot img { display: block; width: 100%; height: auto; border-radius: clamp(.9rem, 1.8vw, 1.5rem); border: 1px solid #2b23501f; box-shadow: 0 24px 50px -24px #2b235059, 0 6px 16px #2b235014; background: #fff; }
+.sloppy-shot img { display: block; width: 100%; height: auto; border-radius: clamp(.9rem, 1.8vw, 1.5rem); border: 1px solid #5a2e141f; box-shadow: 0 24px 50px -24px #5a2e1459, 0 6px 16px #5a2e1414; background: #fff; }
 .sloppy-shot-tall { justify-self: center; width: min(100%, 470px); }
 .sloppy-feature-write .sloppy-shot-tall { transform: rotate(-1.2deg); }
 
@@ -90,8 +90,8 @@
 .sloppy-privacy .eyebrow { color: var(--sloppy-green); }
 .sloppy-privacy p:not(.eyebrow) { max-width: 52ch; margin: 1rem 0 0; color: var(--sloppy-muted); line-height: 1.6; }
 .sloppy-links { display: flex; flex-wrap: wrap; gap: .75rem; }
-.sloppy-links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: 0 1.25rem; border-radius: 100px; background: #fff; color: var(--sloppy-ink); box-shadow: 0 4px 14px #2b235014; font-weight: 650; font-size: 14px; }
-.sloppy-links a:hover { background: #fbf8ff; }
+.sloppy-links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: 0 1.25rem; border-radius: 100px; background: #fff; color: var(--sloppy-ink); box-shadow: 0 4px 14px #5a2e1414; font-weight: 650; font-size: 14px; }
+.sloppy-links a:hover { background: #fffaf0; }
 
 @media (max-width: 900px) {
   .sloppy-hero, .sloppy-feature, .sloppy-feature-pdf, .sloppy-band-inner { grid-template-columns: 1fr; }
@@ -112,3 +112,7 @@
 /* Feedback */
 .sloppy-contact { margin-top: clamp(4rem, 9vw, 8rem); }
 .sloppy-contact .support-channels { margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; }
+.sloppy-page .channel-icon { background: var(--sloppy-peach); color: var(--sloppy-green); }
+.sloppy-page .discord-icon { background: var(--sloppy-sky); color: #1f6f9e; }
+.sloppy-page .telegram-icon { background: var(--sloppy-sun); color: #8a5a00; }
+.sloppy-page .support-channel:hover { border-color: var(--sloppy-deep); }
