@@ -1,29 +1,107 @@
-<article class="sloppy-page wrap">
-  <header class="sloppy-hero">
+<article class="sloppy-page">
+  <header class="sloppy-hero wrap">
     <div class="sloppy-intro">
       <p class="sloppy-brand"><img src="/assets/products/sloppypages/icon.webp" alt="" width="56" height="56"> SloppyPages</p>
       <h1>Open. Start <em>writing.</em></h1>
-      <p>Capture a thought before it slips away. Write, draw, and mark up PDFs in a notebook that opens to a fresh page.</p>
-      <a class="button primary sloppy-action" href="#inside">See inside <span aria-hidden="true">↓</span></a>
+      <p class="sloppy-lede">A handwriting notebook and PDF markup app that opens to a fresh page. Sketch, label, and color in with Apple Pencil, then keep every stroke editable.</p>
+      <div class="sloppy-actions">
+        <a class="button primary sloppy-action" href="#features">Explore features <span aria-hidden="true">↓</span></a>
+        <span class="sloppy-soon">Coming soon to the App Store</span>
+      </div>
+      <p class="sloppy-platforms">For iPad, iPhone, and iPhone Duo · iPadOS 27 and iOS 27</p>
     </div>
-    <figure class="sloppy-screen sloppy-hero-screen">
-      <img src="/assets/products/sloppypages/01-shuttle.webp" width="1440" height="1080" alt="SloppyPages editor showing a handwritten space shuttle diagram and drawing tools" fetchpriority="high">
+    <figure class="sloppy-tour">
+      <div class="sloppy-tour-frame">
+        <video data-tour autoplay muted loop playsinline preload="metadata" width="720" height="960" poster="/assets/products/sloppypages/tour-poster.webp" aria-label="A Space Shuttle diagram is drawn stroke by stroke in SloppyPages, then the library, the sample notes, and a zoomed optics diagram appear">
+          <source src="/assets/products/sloppypages/tour.mp4" type="video/mp4">
+        </video>
+        <button class="sloppy-tour-toggle" type="button" data-tour-toggle aria-pressed="false">Pause</button>
+      </div>
+      <figcaption>The iPad tour, recorded in the app</figcaption>
     </figure>
   </header>
-  <section class="sloppy-inside" id="inside" aria-label="Inside SloppyPages">
-    <div class="sloppy-card sloppy-card-tides">
-      <h2>Mark up PDFs.</h2>
-      <p>Highlight a line, circle a detail, or write a note in the margin.</p>
-      <figure class="sloppy-screen"><img src="/assets/products/sloppypages/02-pdf.webp" width="1440" height="1080" loading="lazy" alt="Ocean Tides PDF with highlights and handwritten annotations in SloppyPages"></figure>
+
+  <section class="sloppy-facts wrap" aria-label="At a glance">
+    <div><strong>A blank page, right away</strong><span>SloppyPages opens to a fresh note by default. Your first stroke saves it.</span></div>
+    <div><strong>Ink that stays editable</strong><span>Move, copy, resize, or recolor strokes long after you write them.</span></div>
+    <div><strong>No account, no tracking</strong><span>Your library stays on your device unless you turn on iCloud.</span></div>
+  </section>
+
+  <section class="sloppy-feature sloppy-feature-write wrap" id="features">
+    <div class="sloppy-copy">
+      <p class="eyebrow">Write and draw</p>
+      <h2>Feels like paper. Edits like a document.</h2>
+      <p>Choose a pen, fountain pen, highlighter, eraser, or lasso. Tap the tool again for ink colors and Fine, Medium, or Broad widths. The lasso moves, copies, and scales what you select.</p>
+      <ul>
+        <li>Blank, ruled, dotted, and grid paper</li>
+        <li>US Letter, A4, A5, JIS B5, US Legal, and A3 notebooks that print at size</li>
+        <li>Pinch to zoom without losing your place</li>
+      </ul>
     </div>
-    <div class="sloppy-card sloppy-card-library">
-      <h2>Find your notes.</h2>
-      <p>Keep notebooks, PDFs, and images in a library you can search.</p>
-      <figure class="sloppy-screen"><img src="/assets/products/sloppypages/03-library.webp" width="1440" height="1080" loading="lazy" alt="SloppyPages library with pinned documents, folders, and a search control"></figure>
+    <figure class="sloppy-shot sloppy-shot-tall"><img src="/assets/products/sloppypages/ipad-ellipse.webp" width="1000" height="1334" loading="lazy" alt="An ellipse diagram on graph paper in SloppyPages with the pen palette open, showing ink colors and Fine, Medium, and Broad widths"></figure>
+  </section>
+
+  <section class="sloppy-feature sloppy-feature-pdf wrap">
+    <figure class="sloppy-shot sloppy-shot-wide"><img src="/assets/products/sloppypages/02-pdf.webp" width="1440" height="1080" loading="lazy" alt="Ocean Tides PDF with a highlighted sentence, circled peaks, and handwritten labels in SloppyPages"></figure>
+    <div class="sloppy-copy">
+      <p class="eyebrow">Mark up PDFs</p>
+      <h2>Read, annotate, then work it out.</h2>
+      <p>Import PDFs and images from Files or Photos. Highlight, circle, and write in the margin while the original file stays untouched.</p>
+      <ul>
+        <li>Thumbnails, outline, text search, and bookmarks</li>
+        <li><em>Work it out</em> opens a linked note for scratch work, and <em>Back to PDF</em> returns to the same spot</li>
+        <li>Share a copy of the PDF with your annotations</li>
+      </ul>
     </div>
   </section>
-  <nav class="sloppy-links" aria-label="SloppyPages information">
-    <a href="/sloppypages/privacy/">Privacy policy <span aria-hidden="true">↗</span></a>
-    <a href="/sloppypages/support/">Support <span aria-hidden="true">↗</span></a>
-  </nav>
+
+  <section class="sloppy-band" aria-labelledby="samples-title">
+    <div class="sloppy-band-inner wrap">
+      <div class="sloppy-copy">
+        <p class="eyebrow">Sample notes</p>
+        <h2 id="samples-title">Ten notes to explore and remix.</h2>
+        <p>From pizza fractions to binary search, each sample is made of real, editable ink. Open one to get a copy you can change, or hide the samples in Settings.</p>
+      </div>
+      <div class="sloppy-pair">
+        <figure class="sloppy-shot"><img src="/assets/products/sloppypages/ipad-samples.webp" width="1000" height="1334" loading="lazy" alt="Sample Notes gallery with ten colorful notebook thumbnails, including Pizza Fractions, The Water Cycle, and Space Shuttle"></figure>
+        <figure class="sloppy-shot"><img src="/assets/products/sloppypages/ipad-library.webp" width="1000" height="1334" loading="lazy" alt="SloppyPages library with recently opened notes and the Default and Sample Notes folders"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sloppy-feature sloppy-feature-devices wrap">
+    <div class="sloppy-copy">
+      <p class="eyebrow">Every screen</p>
+      <h2>Made for iPad. At home on iPhone and iPhone Duo.</h2>
+      <p>Narrow windows get compact controls, and Focus Mode tucks the toolbars away behind floating tools. On iPhone Duo, your note stays open as you fold and unfold, and returning to the larger screen restores your zoom and position.</p>
+    </div>
+    <div class="sloppy-devices">
+      <figure class="sloppy-shot sloppy-shot-phone"><img src="/assets/products/sloppypages/iphone-shuttle.webp" width="600" height="1305" loading="lazy" alt="The Space Shuttle note on iPhone with the compact pen palette open"></figure>
+      <figure class="sloppy-shot sloppy-shot-duo"><img src="/assets/products/sloppypages/duo-samples.webp" width="1000" height="1455" loading="lazy" alt="Sample Notes on the outer display of iPhone Duo"></figure>
+    </div>
+  </section>
+
+  <section class="sloppy-more wrap" aria-labelledby="more-title">
+    <h2 id="more-title">Thoughtful details.</h2>
+    <div class="sloppy-grid">
+      <div><h3>Apple Pencil Pro</h3><p>Hover previews, squeeze for a tool palette near the tip, and barrel roll for the fountain pen and highlighter.</p></div>
+      <div><h3>Palm-friendly</h3><p>The canvas holds still while the Pencil touches it. Tool switching from the Pencil is opt-in.</p></div>
+      <div><h3>One-level library</h3><p>Folders, pins, recent items, and title search across notebooks, PDFs, and images.</p></div>
+      <div><h3>Optional iCloud Sync</h3><p>Off by default. Turn it on to sync through your private iCloud database, with conflicted edits kept as copies.</p></div>
+      <div><h3>Editable backups</h3><p>Export your library, including original files and editable ink, as one backup file in Files.</p></div>
+      <div><h3>Light by default</h3><p>Choose Light, Dark, or System, with optional dark notebook paper.</p></div>
+    </div>
+  </section>
+
+  <section class="sloppy-privacy wrap" aria-labelledby="privacy-title">
+    <div>
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-title">Your notes stay yours.</h2>
+      <p>SloppyPages works without an account, collects no analytics, and has no advertising or tracking. AtomSprout has no server that receives your library.</p>
+    </div>
+    <nav class="sloppy-links" aria-label="SloppyPages information">
+      <a href="/sloppypages/privacy/">Privacy policy <span aria-hidden="true">→</span></a>
+      <a href="/sloppypages/support/">Support <span aria-hidden="true">→</span></a>
+    </nav>
+  </section>
 </article>

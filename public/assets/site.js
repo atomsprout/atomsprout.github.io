@@ -56,3 +56,21 @@ if (preview && typeof preview.showModal === 'function') {
   });
   preview.addEventListener('close', () => previousFocus?.focus());
 }
+
+// Product tour videos autoplay muted, honor reduced motion, and can always be paused.
+document.querySelectorAll('[data-tour]').forEach(video => {
+  const toggle = video.parentElement.querySelector('[data-tour-toggle]');
+  const sync = () => {
+    if (!toggle) return;
+    toggle.textContent = video.paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-pressed', String(video.paused));
+  };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  toggle?.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+  sync();
+});
