@@ -1,0 +1,257 @@
+.sw-android {
+  padding-block: 16px 76px;
+}
+
+.sw-android > .back {
+  margin-bottom: 12px;
+}
+
+.sw-android-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 60px);
+  padding: clamp(28px, 5vw, 70px);
+  border: 1px solid #d9e3d4;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 88% 20%, #d8e8d9, transparent 60%),
+    linear-gradient(140deg, #f0f3e9, #e6ede2);
+}
+
+.sw-android-intro .eyebrow {
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.sw-android-intro h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(42px, 5.6vw, 80px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+
+.sw-android-lede {
+  max-width: 37ch;
+  margin: 22px 0 26px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.sw-android-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sw-android-secondary {
+  border: 1px solid #bacbbe;
+  background: var(--surface);
+}
+
+.sw-android-secondary:hover {
+  border-color: var(--accent);
+}
+
+.sw-android-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.sw-android-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(12px, 2vw, 25px);
+}
+
+.sw-android-screens figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.sw-android-screens a {
+  display: block;
+  padding: 5px;
+  border-radius: clamp(13px, 2vw, 25px);
+  background: var(--ink);
+  box-shadow: 0 12px 30px #263b2b29;
+}
+
+.sw-android-screens img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(9px, 1.6vw, 21px);
+}
+
+.sw-android-screens figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  text-align: center;
+}
+
+.sw-android-test {
+  margin-block: clamp(52px, 7vw, 90px) 38px;
+}
+
+.sw-android-test > p,
+.sw-android-download p,
+.sw-android-steps p {
+  color: var(--muted);
+}
+
+.sw-android-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 0;
+  margin: 24px 0 0;
+  list-style: none;
+}
+
+.sw-android-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.sw-android-step {
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.sw-android-steps h3 {
+  margin: 15px 0 0;
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.sw-android-steps p {
+  margin: 10px 0 8px;
+}
+
+.sw-android-steps .text-link {
+  margin-top: auto;
+  color: var(--accent);
+}
+
+.sw-android-steps .text-link:hover,
+.sw-android-feedback a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sw-android-feedback {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 20px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sw-android-feedback p {
+  margin: 0;
+}
+
+.sw-android-feedback a {
+  color: var(--accent);
+}
+
+.sw-android-feedback > a {
+  flex-shrink: 0;
+}
+
+.sw-android-download {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 28px;
+  padding: clamp(24px, 3.5vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--soft);
+}
+
+.sw-android-download h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.sw-android-download p {
+  max-width: 65ch;
+  margin: 8px 0 0;
+}
+
+.sw-android-download .button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .sw-android-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .sw-android-screens {
+    width: min(100%, 430px);
+    margin-inline: auto;
+  }
+
+  .sw-android-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .sw-android-hero {
+    gap: 26px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .sw-android-intro h1 {
+    max-width: none;
+    font-size: clamp(32px, 9vw, 48px);
+    text-wrap: balance;
+  }
+
+  .sw-android-actions .button {
+    gap: 12px;
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+
+  .sw-android-feedback,
+  .sw-android-download {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-android .button {
+    transition: none;
+  }
+
+  .sw-android .button:hover {
+    transform: none;
+  }
+}
