@@ -18,6 +18,10 @@
     "android_beta": {
      "package": "com.atomsprout.scriptwidget",
      "requirement": "Android 13 or later",
+     "preview": {
+       "version": "1.1.2",
+       "apk_url": "https://github.com/everettjf/scriptwidget/releases/download/android-v1.1.2/scriptwidget-android-1.1.2.apk"
+     },
      "after_install": "After installing, open ScriptWidget, then add a ScriptWidget widget from your home screen's widget picker."
     },
     "collection": "apps",
