@@ -22,7 +22,27 @@
        "version": "1.1.2",
        "apk_url": "https://github.com/everettjf/scriptwidget/releases/download/android-v1.1.2/scriptwidget-android-1.1.2.apk"
      },
-     "after_install": "After installing, open ScriptWidget, then add a ScriptWidget widget from your home screen's widget picker."
+     "after_install": "After installing, open ScriptWidget, then add a ScriptWidget widget from your home screen's widget picker.",
+     "presentation": {
+       "headline": "Build widgets for your home screen.",
+       "intro": "Start with a template, edit it with JavaScript and JSX, and see your widget change as you type.",
+       "screenshots": [
+         {
+           "src": "/scriptwidget/assets/platforms/android-editor.webp",
+           "width": 640,
+           "height": 1422,
+           "alt": "The JSX editor showing a live preview of an Activity Rings widget",
+           "caption": "In the live editor"
+         },
+         {
+           "src": "/scriptwidget/assets/platforms/android-home.webp",
+           "width": 640,
+           "height": 1138,
+           "alt": "Activity Rings and weather widgets on a Pixel home screen",
+           "caption": "On the home screen"
+         }
+       ]
+     }
     },
     "collection": "apps",
     "page_source": "static",
@@ -212,7 +232,27 @@
     "android_beta": {
      "package": "com.atomsprout.remoboard",
      "requirement": "Android 13 or later",
-     "after_install": "After installing, open Remoboard and follow its setup: enable the Remoboard keyboard, then switch to it in any text field."
+     "after_install": "Enable the Remoboard keyboard, then switch to it in a text field. On Android 17 and later, allow local network access when prompted. With both devices on the same Wi-Fi, open the address shown on your phone and enter its PIN to start typing.",
+     "presentation": {
+       "headline": "Type on Android from your computer.",
+       "intro": "Open Remoboard in your computer’s browser, pair over Wi-Fi, and watch what you type appear on your phone.",
+       "screenshots": [
+         {
+           "src": "/assets/remoboard-android-typing.webp",
+           "width": 720,
+           "height": 1440,
+           "alt": "Remoboard in a desktop browser and the typed message appearing in Android’s Test Input screen",
+           "caption": "Type from your browser"
+         },
+         {
+           "src": "/assets/remoboard-android-pairing.webp",
+           "width": 720,
+           "height": 1440,
+           "alt": "The Remoboard Android keyboard showing the local address and a sample pairing PIN",
+           "caption": "Pair over Wi-Fi"
+         }
+       ]
+     }
     },
     "collection": "apps",
     "page_source": "generated",

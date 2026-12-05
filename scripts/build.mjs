@@ -7,7 +7,7 @@ import {createPageRenderer} from './site/shell.mjs';
 import {homePage} from './site/home.mjs';
 import {productPage} from './site/product.mjs';
 import {folucentChinesePage, folucentLanguages} from './site/folucent.mjs';
-import {scriptWidgetAndroidPage} from './site/scriptwidget-android.mjs';
+import {androidTestingPage} from './site/android-testing.mjs';
 
 const out = 'dist';
 fs.rmSync(out, { recursive: true, force: true });
@@ -53,15 +53,8 @@ for (const p of products) {
   write(`/${p.slug}/support/`,page({title:`Support — ${p.name}`,route:`/${p.slug}/support/`,body:`<article class="document wrap"><a class="back" href="/${p.slug}/">← ${esc(p.name)}</a><p class="eyebrow">PRODUCT SUPPORT</p><h1>Here to help.</h1><p class="document-intro">${esc(p.name)} support</p>${supportChannels(p)}<div class="prose">${support}</div></article>`}));
   write(`/${p.slug}/support.html`,redirect(`/${p.slug}/support/`),false);
   if (p.android_beta) {
-    const b=p.android_beta, group='https://groups.google.com/g/atomsprout';
-    const testing=`https://play.google.com/apps/testing/${b.package}`, listing=`https://play.google.com/store/apps/details?id=${b.package}`;
-    if (p.slug === 'scriptwidget') {
-      const previewPage = scriptWidgetAndroidPage(p, {group, testing, listing});
-      write(previewPage.route, page(previewPage));
-      continue;
-    }
-    const body = `<article class="document wrap"><a class="back" href="/${p.slug}/">← ${esc(p.name)}</a><p class="eyebrow">ANDROID BETA</p><h1>${esc(p.name)} for Android</h1><p class="document-intro">${esc(p.name)} for Android is in closed testing on Google Play. Anyone can join in three steps.</p><div class="prose"><ol><li><strong>Join the AtomSprout testers group.</strong> Open <a href="${group}" ${external}>groups.google.com/g/atomsprout</a> and join with the Google account you use on your phone. You only do this once; the group covers all AtomSprout Android betas.</li><li><strong>Become a tester.</strong> Open the <a href="${testing}" ${external}>${esc(p.name)} testing page</a> and tap <em>Become a tester</em>.</li><li><strong>Install from Google Play.</strong> Open <a href="${listing}" ${external}>${esc(p.name)} on Google Play</a> and install it. If the page says the app is not available, wait a few minutes after step 2 and try again.</li></ol><p>${esc(b.after_install)}</p><h2>Requirements</h2><p>${esc(b.requirement)}, with Google Play.</p><h2>Feedback and leaving the beta</h2><p>Tell us what works and what does not through <a href="/${p.slug}/support/">${esc(p.name)} support</a>. To leave, open the <a href="${testing}" ${external}>testing page</a> again and choose <em>Leave the program</em>; you can keep or uninstall the app.</p></div></article>`;
-    write(`/${p.slug}/android/`,page({title:`${p.name} for Android`,description:`Join the ${p.name} Android beta on Google Play.`,route:`/${p.slug}/android/`,body}));
+    const testingPage = androidTestingPage(p);
+    write(testingPage.route, page(testingPage));
   }
 }
 function redirect(target) {return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${target}"><meta name="robots" content="noindex"><link rel="canonical" href="${origin}${target}"><title>Page moved — AtomSprout</title></head><body><a href="${target}">Continue to AtomSprout →</a><script>location.replace(${JSON.stringify(target)}+location.search+location.hash)</script></body></html>`;}
