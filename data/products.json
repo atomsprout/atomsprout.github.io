@@ -232,6 +232,12 @@
     "android_beta": {
      "package": "com.atomsprout.remoboard",
      "requirement": "Android 13 or later",
+     "preview": {
+       "version": "8.3 (build 8303)",
+       "apk_url": "https://github.com/atomsprout/remoboard-release/releases/download/android-v8.3-8303/remoboard-android-8.3-8303.apk",
+       "primary": true,
+       "installation_note": "Android lists this build as Remoboard Preview. It installs alongside the Google Play version and keeps its own settings and shortcuts."
+     },
      "after_install": "Enable the Remoboard keyboard, then switch to it in a text field. On Android 17 and later, allow local network access when prompted. With both devices on the same Wi-Fi, open the address shown on your phone and enter its PIN to start typing.",
      "presentation": {
        "headline": "Type on Android from your computer.",

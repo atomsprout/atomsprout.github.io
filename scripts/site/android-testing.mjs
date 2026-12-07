@@ -6,12 +6,18 @@ export function androidTestingPage(product) {
   const group = 'https://groups.google.com/g/atomsprout';
   const testing = `https://play.google.com/apps/testing/${beta.package}`;
   const listing = `https://play.google.com/store/apps/details?id=${beta.package}`;
+  const directDownload = preview?.primary;
+  const playAction = `<a class="button ${directDownload ? 'android-testing-secondary' : 'primary'}" href="#closed-testing">Join the Play test <span aria-hidden="true">↓</span></a>`;
+  const downloadAction = preview
+    ? `<a class="button ${directDownload ? 'primary' : 'android-testing-secondary'}" href="${directDownload ? esc(preview.apk_url) : '#apk-download'}">Download APK</a>`
+    : '';
   const download = preview ? `
       <section id="apk-download" class="android-testing-download" aria-labelledby="apk-title">
         <div>
           <h2 id="apk-title">Download the Android preview</h2>
           <p>Version ${esc(preview.version)} · ${esc(requirement)}</p>
           <p>Open the downloaded APK on your phone and allow your browser to install unknown apps if Android asks.</p>
+          ${preview.installation_note ? `<p>${esc(preview.installation_note)}</p>` : ''}
         </div>
         <a class="button android-testing-secondary" href="${esc(preview.apk_url)}">Download signed APK <span aria-hidden="true">↓</span></a>
       </section>` : '';
@@ -29,8 +35,7 @@ export function androidTestingPage(product) {
           <h1 id="android-title">${esc(presentation.headline)}</h1>
           <p class="android-testing-lede">${esc(presentation.intro)}</p>
           <div class="android-testing-actions">
-            <a class="button primary" href="#closed-testing">Join the Play test <span aria-hidden="true">↓</span></a>
-            ${preview ? '<a class="button android-testing-secondary" href="#apk-download">Download APK</a>' : ''}
+            ${directDownload ? downloadAction + playAction : playAction + downloadAction}
           </div>
           <p class="android-testing-note">${esc(requirement)}</p>
         </div>
