@@ -2,14 +2,12 @@ import {esc, external} from './catalog.mjs';
 
 export function androidTestingPage(product) {
   const {name, slug, android_beta: beta} = product;
-  const {preview, requirement, after_install: afterInstall, presentation} = beta;
+  const {preview, requirement, after_install: afterInstall, presentation, tester_invitation: testerInvitation} = beta;
   const group = 'https://groups.google.com/g/atomsprout';
   const testing = `https://play.google.com/apps/testing/${beta.package}`;
   const listing = `https://play.google.com/store/apps/details?id=${beta.package}`;
-  const directDownload = preview?.primary;
-  const playAction = `<a class="button ${directDownload ? 'android-testing-secondary' : 'primary'}" href="#closed-testing">Join the Play test <span aria-hidden="true">↓</span></a>`;
   const downloadAction = preview
-    ? `<a class="button ${directDownload ? 'primary' : 'android-testing-secondary'}" href="${directDownload ? esc(preview.apk_url) : '#apk-download'}">Download APK</a>`
+    ? `<a class="button android-testing-secondary" href="${preview.direct_download ? esc(preview.apk_url) : '#apk-download'}">Download APK</a>`
     : '';
   const download = preview ? `
       <section id="apk-download" class="android-testing-download" aria-labelledby="apk-title">
@@ -35,7 +33,8 @@ export function androidTestingPage(product) {
           <h1 id="android-title">${esc(presentation.headline)}</h1>
           <p class="android-testing-lede">${esc(presentation.intro)}</p>
           <div class="android-testing-actions">
-            ${directDownload ? downloadAction + playAction : playAction + downloadAction}
+            <a class="button primary" href="#closed-testing">Join the Play test <span aria-hidden="true">↓</span></a>
+            ${downloadAction}
           </div>
           <p class="android-testing-note">${esc(requirement)}</p>
         </div>
@@ -51,6 +50,7 @@ export function androidTestingPage(product) {
 
       <section id="closed-testing" class="android-testing-enrollment" aria-labelledby="test-title">
         <h2 id="test-title">Join the Google Play closed test</h2>
+        ${testerInvitation ? `<p>${esc(testerInvitation)}</p>` : ''}
         <p>Use the Google account on your Android phone for all three steps.</p>
         <ol class="android-testing-steps" role="list">
           <li>
