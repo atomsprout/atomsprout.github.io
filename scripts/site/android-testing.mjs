@@ -7,7 +7,7 @@ export function androidTestingPage(product) {
   const testing = `https://play.google.com/apps/testing/${beta.package}`;
   const listing = `https://play.google.com/store/apps/details?id=${beta.package}`;
   const downloadAction = preview
-    ? `<a class="button android-testing-secondary" href="${preview.direct_download ? esc(preview.apk_url) : '#apk-download'}">Download APK</a>`
+    ? `<a class="button android-testing-secondary" href="${esc(preview.apk_url)}">Download APK</a>`
     : '';
   const download = preview ? `
       <section id="apk-download" class="android-testing-download" aria-labelledby="apk-title">
