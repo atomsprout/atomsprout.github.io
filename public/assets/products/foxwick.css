@@ -4,6 +4,8 @@
 .product-foxwick .app-heading h1 { font-family: Georgia, serif; font-size: clamp(65px, 7vw, 100px); font-weight: 400; color: #ffda9f; }
 .product-foxwick .app-heading .back, .product-foxwick .app-lead, .product-foxwick .app-platform, .product-foxwick .app-heading .eyebrow, .product-foxwick .app-hero figcaption { color: #e0d1be; }
 .product-foxwick .app-actions .primary { background: #ffda9f; color: #2b1b10; }
+.product-foxwick .app-actions .button.secondary { background: #152232; color: #fff3dc; border-color: #ffda9f; }
+.product-foxwick .app-actions .button.secondary:is(:hover, :focus-visible, :active) { background: #31445c; color: #fff3dc; }
 .product-foxwick .app-actions .text-link { color: #fff3dc; }
 .product-foxwick .app-feature-grid article { border-top: 2px solid var(--product-accent); padding-top: 25px; }
 .product-foxwick .app-feature-grid h3, .product-foxwick .app-section-heading h2 { font-family: Georgia, serif; font-weight: 400; }
