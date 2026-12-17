@@ -605,6 +605,10 @@
     "tagline": "Carry the light. Find your next adventure.",
     "description": "Carry the light.",
     "store_id": 6828063453,
+    "companion": {
+      "url": "https://github.com/atomsprout/foxwick-release/releases/latest",
+      "label": "Free IPA on GitHub"
+    },
     "store_url": "https://apps.apple.com/app/id6828063453",
     "version": "1.6",
     "minimum_os": "26.0",
@@ -639,7 +643,7 @@
         "body": "Campfires save your progress and refill your Mending Vials. Resting also brings the monsters back."
       }
     ],
-    "purchase_note": "Stages 1–10 are free. The Full Journey is a single purchase for stages 11–20 and additional modes. Plays offline, with no ads or subscriptions.",
+    "purchase_note": "The App Store edition includes stages 1–10. Buy the Full Journey once to unlock the rest and support development. The free GitHub IPA includes all 20 stages and modes. It requires signing before installation and saves progress locally, separate from the App Store edition.",
     "screenshots": [
       {
         "src": "/assets/foxwick-release-1.jpg",
